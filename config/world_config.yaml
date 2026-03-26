@@ -1,0 +1,88 @@
+# World Configuration — SH-Sim
+
+world:
+  grid_width: 200
+  grid_height: 200
+  seed: 42
+
+biomes:
+  # Distribution weights (must sum to 1.0)
+  weights:
+    plains: 0.35
+    forest: 0.25
+    desert: 0.15
+    mountain: 0.15
+    wetland: 0.10
+
+resources:
+  # Base resource capacities per biome (units)
+  capacity:
+    plains:
+      food: 100
+      water: 40
+      wood: 20
+      stone: 10
+    forest:
+      food: 60
+      water: 60
+      wood: 120
+      stone: 5
+    desert:
+      food: 10
+      water: 5
+      wood: 5
+      stone: 80
+    mountain:
+      food: 20
+      water: 30
+      wood: 30
+      stone: 150
+    wetland:
+      food: 80
+      water: 120
+      wood: 40
+      stone: 5
+
+  # Regeneration rate as fraction of capacity per tick
+  regen_rate:
+    plains:
+      food: 0.02
+      water: 0.01
+      wood: 0.005
+      stone: 0.0
+    forest:
+      food: 0.015
+      water: 0.02
+      wood: 0.01
+      stone: 0.0
+    desert:
+      food: 0.005
+      water: 0.002
+      wood: 0.001
+      stone: 0.0
+    mountain:
+      food: 0.008
+      water: 0.01
+      wood: 0.005
+      stone: 0.0
+    wetland:
+      food: 0.025
+      water: 0.03
+      wood: 0.008
+      stone: 0.0
+
+physics:
+  # Max tiles an event can propagate per tick (speed-of-light proxy)
+  event_propagation_speed: 3
+  # Climate volatility (0.0 = static, 1.0 = chaotic)
+  climate_volatility: 0.1
+
+simulation:
+  # Real seconds per simulated tick (0 = as fast as possible)
+  tick_duration: 0.0
+  # Starting agent count (Phase 5+)
+  agent_count: 200
+
+llm:
+  model: mistral
+  endpoint: http://localhost:11434
